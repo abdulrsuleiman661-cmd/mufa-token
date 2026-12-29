@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owns(uid) { return signedIn() && request.auth.uid == uid; }
+    function validAccountNumber(number) {
+      return number is string && number.matches('^[0-9]{10}$');
+    }
+
+    match /users/{uid} {
+      allow get: if owns(uid);
+      allow list: if false;
+      allow create: if owns(uid)
+        && request.resource.data.keys().hasOnly(['uid','email','displayName','accountNumber','createdAt','updatedAt','profileVersion'])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 80
+        && validAccountNumber(request.resource.data.accountNumber)
+        && request.resource.data.profileVersion == 1
+        && getAfter(/databases/$(database)/documents/accountNumbers/$(request.resource.data.accountNumber)).data.uid == uid;
+      allow update: if owns(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','updatedAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 80;
+      allow delete: if false;
+    }
+
+    match /accountNumbers/{number} {
+      // A user can only read their own reservation. No listing or enumeration.
+      allow get: if signedIn() && (!exists(/databases/$(database)/documents/accountNumbers/$(number)) || resource.data.uid == request.auth.uid);
+      allow list: if false;
+      allow create: if signedIn()
+        && validAccountNumber(number)
+        && request.resource.data.keys().hasOnly(['uid','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && !exists(/databases/$(database)/documents/accountNumbers/$(number))
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.accountNumber == number;
+      allow update, delete: if false;
+    }
+  }
+}
