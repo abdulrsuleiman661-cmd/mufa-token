@@ -213,3 +213,663 @@
   .mining-stats b{font-size:10px}
   .mufa-navigation button{font-size:10px;padding:10px 2px}
 }
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 3px calc(10px + env(safe-area-inset-bottom));
+  background: #101a30;
+  border-top: 1px solid rgba(212,175,55,.35);
+  box-shadow: 0 -5px 20px rgba(0,0,0,.3);
+}
+
+.bottom-nav button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #c7cddd;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.bottom-nav button span {
+  font-size: 21px;
+  color: #e4bd55;
+}
+
+.dashboard {
+  padding-bottom: 100px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 3px calc(10px + env(safe-area-inset-bottom));
+  background: #101a30;
+  border-top: 1px solid rgba(212,175,55,.35);
+  box-shadow: 0 -5px 20px rgba(0,0,0,.3);
+}
+
+.bottom-nav button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #c7cddd;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.bottom-nav button span {
+  font-size: 21px;
+  color: #e4bd55;
+}
+
+.dashboard {
+  padding-bottom: 100px;
+}
+
+/* MUFA TOKEN PREMIUM LUXURY DESIGN */
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.brand-coin-small {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #182039;
+  font-size: 25px;
+  font-weight: 900;
+  background: radial-gradient(circle at 30% 25%, #fff1a8, #e6b83f 48%, #946313 85%);
+  border: 3px solid #f8df83;
+  box-shadow: 0 0 18px #d5a52b55, inset 0 0 0 2px #9a6b19;
+}
+.brand-lockup strong,
+.brand-lockup span {
+  display: block;
+}
+.brand-lockup strong {
+  color: #f5d477;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+.brand-lockup span {
+  color: #9da9bd;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 3px;
+}
+.luxury-mining {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px 18px;
+  border: 1px solid #c99a35;
+  background: radial-gradient(ellipse at 50% 35%, #263553 0%, #111c32 55%, #0b1324 100%);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.mining-kicker {
+  color: #d9b65b;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+.luxury-mining h3 {
+  color: #fff0bc;
+  letter-spacing: 3px;
+  margin: 12px 0 20px;
+}
+.gold-coin-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0 25px;
+}
+.gold-coin {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 32% 25%, #fff5bd 0%, #f5d56d 15%, #d69c24 42%, #8c5a0b 70%, #f5d66e 86%, #754509 100%);
+  border: 5px solid #f4d77e;
+  box-shadow: 0 12px 30px #0009, 0 0 35px #e5b83c66, inset 0 0 0 4px #a66f12, inset 0 0 0 8px #f8df91;
+  transform: perspective(500px) rotateY(-10deg);
+}
+.coin-inner {
+  width: 78%;
+  height: 78%;
+  border: 2px solid #93600e;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #76500d;
+  box-shadow: inset 0 0 12px #80530b88;
+}
+.coin-inner strong {
+  font-size: 76px;
+  line-height: 1;
+  font-weight: 950;
+  text-shadow: 2px 3px 1px #fff0a1;
+}
+.coin-star {
+  font-size: 18px;
+}
+.coin-name {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+.mining-balance span,
+.mining-balance strong {
+  display: block;
+}
+.mining-balance span {
+  color: #aab5c8;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.mining-balance strong {
+  color: #f5d477;
+  font-size: 30px;
+  margin-top: 6px;
+}
+.mining-balance small {
+  font-size: 13px;
+}
+.luxury-mining p {
+  color: #c1cad9;
+  margin: 15px 0 8px;
+}
+.mining-clock {
+  color: #f4d477;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 12px 0 18px;
+}
+.mining-start {
+  width: 100%;
+  max-width: 280px;
+  min-height: 48px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  box-shadow: 0 5px 20px #d9a52b44;
+}
+.luxury-mining .coming-soon {
+  display: block;
+  margin-top: 16px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* MUFA GOLD COIN SLOW 3D ROTATION */
+.gold-coin {
+  animation: mufaCoinRotate 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@keyframes mufaCoinRotate {
+  0% {
+    transform: perspective(700px) rotateY(-18deg) rotateX(5deg);
+  }
+  25% {
+    transform: perspective(700px) rotateY(0deg) rotateX(0deg);
+  }
+  50% {
+    transform: perspective(700px) rotateY(18deg) rotateX(-5deg);
+  }
+  75% {
+    transform: perspective(700px) rotateY(0deg) rotateX(0deg);
+  }
+  100% {
+    transform: perspective(700px) rotateY(-18deg) rotateX(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-coin {
+    animation: none;
+  }
+}
+
+.tab-heading {
+  margin: 12px 0 22px;
+  padding: 18px;
+  border-bottom: 1px solid rgba(212,175,55,.3);
+}
+.tab-heading h2 {
+  color: #f5d477;
+  margin: 0 0 6px;
+}
+.tab-heading p {
+  color: #aab5c8;
+  margin: 0;
+}
+.bottom-nav button.active {
+  color: #f5d477;
+}
+.bottom-nav button.active span {
+  color: #fff0a8;
+  text-shadow: 0 0 12px #e5b83c;
+}
+
+.wallet-page { grid-column:1/-1; display:grid; gap:18px; }
+
+.wallet-total {
+  padding:28px 20px;
+  text-align:center;
+  border-radius:22px;
+  background:radial-gradient(circle at top,#304467,#111c32 70%);
+  border:1px solid #c99a35;
+}
+.wallet-total span {
+  color:#d9b65b;
+  font-size:10px;
+  letter-spacing:3px;
+}
+.wallet-total h2 {
+  color:#f5d477;
+  font-size:38px;
+  margin:12px 0;
+}
+.wallet-total h2 small {font-size:15px;}
+.wallet-total p {color:#aab5c8;margin:0;}
+
+.wallet-actions {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.wallet-actions button {
+  padding:18px 10px;
+  border:1px solid #9b782d;
+  border-radius:15px;
+  background:#17243b;
+  color:#f5d477;
+  font-weight:800;
+  font-size:14px;
+}
+.wallet-actions button span {
+  display:block;
+  font-size:25px;
+  margin-bottom:7px;
+}
+.wallet-history {
+  text-align:center;
+  padding:24px;
+}
+.wallet-history h3 {color:#f5d477;}
+.wallet-empty {
+  font-size:38px;
+  color:#c99a35;
+  margin:20px;
+}
+.wallet-history p {color:#aab5c8;}
+.wallet-demo {
+  text-align:center;
+  color:#d9b65b;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.referral-page {
+  grid-column:1/-1;
+  display:grid;
+  gap:18px;
+}
+.referral-hero {
+  padding:25px 18px;
+  text-align:center;
+  border:1px solid #c99a35;
+  border-radius:22px;
+  background:radial-gradient(circle at top,#304467,#111c32 75%);
+}
+.referral-hero > span,
+.referral-code > span {
+  color:#d9b65b;
+  font-size:10px;
+  letter-spacing:3px;
+}
+.referral-hero h3 {
+  color:#f5d477;
+  letter-spacing:2px;
+}
+.referral-icon {
+  font-size:55px;
+  color:#f5d477;
+  margin:15px;
+}
+.referral-hero p {
+  color:#aab5c8;
+}
+.referral-code {
+  padding:20px;
+  text-align:center;
+  border:1px solid #9b782d;
+  border-radius:17px;
+  background:#17243b;
+}
+.referral-code strong {
+  display:block;
+  color:#f5d477;
+  font-size:25px;
+  letter-spacing:3px;
+  margin:12px;
+}
+.referral-code button,
+.referral-invite {
+  padding:13px 20px;
+  border:1px solid #d9b65b;
+  border-radius:12px;
+  background:linear-gradient(120deg,#f5d477,#b7811c);
+  color:#172039;
+  font-weight:900;
+}
+.referral-stats {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.referral-stats article {
+  padding:20px 10px;
+  text-align:center;
+  border:1px solid #675329;
+  border-radius:15px;
+  background:#17243b;
+}
+.referral-stats article strong,
+.referral-stats article span {
+  display:block;
+}
+.referral-stats article strong {
+  color:#f5d477;
+  font-size:25px;
+}
+.referral-stats article span {
+  color:#aab5c8;
+  font-size:11px;
+  margin-top:7px;
+}
+.referral-invite {
+  width:100%;
+  min-height:48px;
+}
+.referral-history {
+  text-align:center;
+  padding:24px;
+}
+.referral-history h3 {color:#f5d477;}
+.referral-history p {color:#aab5c8;}
+.referral-demo {
+  text-align:center;
+  color:#d9b65b;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.more-page {
+  grid-column:1/-1;
+  display:grid;
+  gap:14px;
+}
+.more-hero {
+  padding:25px 18px;
+  text-align:center;
+  border:1px solid #c99a35;
+  border-radius:22px;
+  background:radial-gradient(circle at top,#304467,#111c32 75%);
+}
+.more-hero > span {
+  color:#d9b65b;
+  font-size:10px;
+  letter-spacing:2px;
+}
+.more-hero h3 {
+  color:#f5d477;
+  letter-spacing:2px;
+}
+.more-avatar {
+  width:76px;
+  height:76px;
+  margin:18px auto;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:#76500d;
+  font-size:42px;
+  font-weight:900;
+  background:radial-gradient(circle at 30% 25%,#fff1a8,#e6b83f 50%,#946313);
+  border:3px solid #f8df83;
+}
+.more-hero p {color:#aab5c8;}
+
+.more-item {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:16px 13px;
+  border:1px solid #675329;
+  border-radius:15px;
+  background:#17243b;
+}
+.more-item > span {
+  font-size:25px;
+  color:#f5d477;
+}
+.more-item div {flex:1;}
+.more-item h3 {
+  color:#f5d477;
+  font-size:14px;
+  margin:0 0 5px;
+}
+.more-item p {
+  color:#aab5c8;
+  font-size:11px;
+  margin:0;
+}
+.more-item small {
+  color:#d9b65b;
+  font-size:9px;
+}
+.more-logout {
+  width:100%;
+  padding:15px;
+  border:1px solid #b75b54;
+  border-radius:12px;
+  background:#48252d;
+  color:#fff;
+  font-weight:900;
+}
+.more-demo {
+  text-align:center;
+  color:#d9b65b;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+/* MUFA PREMIUM HOME DASHBOARD */
+.home-luxury-hero {
+  position:relative;
+  overflow:hidden;
+  padding:25px 20px;
+  border:1px solid #c99a35;
+  border-radius:23px;
+  background:radial-gradient(circle at top right,#35496d,#17243b 55%,#0b1324);
+  box-shadow:0 12px 30px #0005;
+  margin-bottom:18px;
+}
+.home-brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:28px;
+}
+.home-gold-logo {
+  width:58px;
+  height:58px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:#76500d;
+  font-size:37px;
+  font-weight:950;
+  background:radial-gradient(circle at 30% 25%,#fff5bd,#e6b83f 52%,#946313);
+  border:3px solid #f8df83;
+  box-shadow:0 0 22px #d5a52b66;
+}
+.home-brand strong,.home-brand span {display:block;}
+.home-brand strong {color:#f5d477;letter-spacing:2px;font-size:16px;}
+.home-brand span {color:#aab5c8;font-size:9px;letter-spacing:2px;margin-top:4px;}
+.home-eyebrow {color:#d9b65b;font-size:10px;letter-spacing:3px;}
+.home-luxury-hero h1 {color:#fff0bc;font-size:27px;margin:10px 0;}
+.home-luxury-hero p {color:#b9c4d6;font-size:13px;}
+.home-status {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:10px;
+  padding:8px 12px;
+  border:1px solid #477c63;
+  border-radius:30px;
+  color:#8ce0ad;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.home-status i {width:7px;height:7px;border-radius:50%;background:#54d58a;}
+.home-balance-card {
+  position:relative;
+  overflow:hidden;
+  padding:25px 20px;
+  margin-bottom:18px;
+  border:1px solid #d3aa48;
+  border-radius:20px;
+  background:linear-gradient(130deg,#293b5a,#111c32 75%);
+}
+.home-balance-card > span {color:#d9b65b;font-size:10px;letter-spacing:2px;}
+.home-balance-card h2 {position:relative;z-index:1;color:#ffe18a;font-size:39px;margin:13px 0;}
+.home-balance-card h2 small {font-size:15px;}
+.home-balance-card p {color:#aab5c8;font-size:12px;}
+.home-balance-mark {
+  position:absolute;
+  right:15px;
+  top:15px;
+  color:#e7bd5540;
+  font-size:110px;
+  font-weight:950;
+}
+.home-account-card {
+  padding:20px;
+  margin-bottom:18px;
+  border:1px solid #675329;
+  border-radius:18px;
+  background:#17243b;
+}
+.home-account-card h3,.home-quick-actions h3 {
+  color:#f5d477;
+  font-size:13px;
+  letter-spacing:2px;
+  margin:0 0 18px;
+}
+.home-account-card > div {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:12px 0;
+  border-bottom:1px solid #ffffff14;
+}
+.home-account-card > div:last-child {border:0;}
+.home-account-card span {color:#9eacc2;font-size:11px;}
+.home-account-card strong {color:#f1d58a;font-size:13px;overflow-wrap:anywhere;}
+.home-account-card .home-active {color:#83dba5;}
+.home-mining-card {
+  position:relative;
+  overflow:hidden;
+  padding:22px;
+  margin-bottom:18px;
+  border:1px solid #b58b32;
+  border-radius:20px;
+  background:radial-gradient(circle at top right,#34496c,#111c32 70%);
+}
+.home-mining-card > div:first-child {position:relative;z-index:1;max-width:75%;}
+.home-mining-card > div:first-child > span {color:#d9b65b;font-size:9px;letter-spacing:2px;}
+.home-mining-card h3 {color:#ffe18a;font-size:20px;margin:9px 0;}
+.home-mining-card p {color:#b9c4d6;font-size:12px;line-height:1.6;}
+.home-mining-card small {color:#d9b65b;font-size:8px;letter-spacing:1px;}
+.home-mining-coin {
+  position:absolute;
+  right:15px;
+  top:28px;
+  width:75px;
+  height:75px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:#76500d;
+  font-size:43px;
+  font-weight:950;
+  background:radial-gradient(circle at 30% 25%,#fff5bd,#e6b83f 52%,#946313);
+  border:4px solid #f8df83;
+  box-shadow:0 0 22px #d5a52b55;
+}
+.home-mining-card button {
+  width:100%;
+  margin-top:18px;
+  padding:14px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(120deg,#ffe69a,#c28b22);
+  color:#172039;
+  font-weight:950;
+  letter-spacing:1px;
+}
+.home-quick-actions {
+  padding:20px;
+  margin-bottom:25px;
+  border:1px solid #675329;
+  border-radius:18px;
+  background:#17243b;
+}
+.home-quick-actions > div {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.home-quick-actions button {
+  padding:15px 5px;
+  border:1px solid #9b782d;
+  border-radius:13px;
+  background:#101a30;
+  color:#f5d477;
+  font-size:11px;
+  font-weight:800;
+}
+.home-quick-actions button span {
+  display:block;
+  font-size:24px;
+  margin-bottom:8px;
+}
