@@ -9,8 +9,10 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
+    "@vercel/oidc": "^6.0.10",
     "firebase": "^13.5.1",
     "firebase-admin": "^14.7.0",
+    "google-auth-library": "^11.4.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

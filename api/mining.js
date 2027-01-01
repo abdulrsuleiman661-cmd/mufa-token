@@ -1,10 +1,22 @@
-import { cert, getApps, initializeApp } from 'firebase-admin/app';
+import { getVercelOidcToken } from '@vercel/oidc';
+import { ExternalAccountClient } from 'google-auth-library';
+
+import {
+  getApps,
+  getApp,
+  initializeApp
+} from 'firebase-admin/app';
+
 import { getAuth } from 'firebase-admin/auth';
+
 import {
   getFirestore,
   Timestamp,
   FieldValue
 } from 'firebase-admin/firestore';
+
+let googleClient;
+let firebaseApp;
 
 function serializeMining(mining = {}) {
   const toMillis = value =>
@@ -21,21 +33,89 @@ function serializeMining(mining = {}) {
 }
 
 function getAdmin() {
-  const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
+  const projectId = process.env.GCP_PROJECT_ID;
+  const projectNumber = process.env.GCP_PROJECT_NUMBER;
+  const serviceAccountEmail =
+    process.env.GCP_SERVICE_ACCOUNT_EMAIL;
+  const poolId = process.env.GCP_WORKLOAD_IDENTITY_POOL_ID;
+  const providerId =
+    process.env.GCP_WORKLOAD_IDENTITY_POOL_PROVIDER_ID;
 
-  if (!raw) throw new Error('Firebase service account is not configured');
+  if (
+    !projectId ||
+    !projectNumber ||
+    !serviceAccountEmail ||
+    !poolId ||
+    !providerId
+  ) {
+    throw new Error('Google Cloud identity configuration is incomplete');
+  }
 
-  const serviceAccount = JSON.parse(raw);
+  if (!googleClient) {
+    googleClient = ExternalAccountClient.fromJSON({
+      type: 'external_account',
 
-  if (!getApps().length) {
-    initializeApp({
-      credential: cert(serviceAccount)
+      audience:
+        `//iam.googleapis.com/projects/${projectNumber}` +
+        `/locations/global/workloadIdentityPools/${poolId}` +
+        `/providers/${providerId}`,
+
+      subject_token_type:
+        'urn:ietf:params:oauth:token-type:jwt',
+
+      token_url: 'https://sts.googleapis.com/v1/token',
+
+      service_account_impersonation_url:
+        `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${serviceAccountEmail}:generateAccessToken`,
+
+      subject_token_supplier: {
+        getSubjectToken: () => getVercelOidcToken()
+      }
     });
+
+    if (!googleClient) {
+      throw new Error('Could not create Google identity client');
+    }
+  }
+
+  if (!firebaseApp) {
+    const credential = {
+      async getAccessToken() {
+        const { token } = await googleClient.getAccessToken();
+
+        if (!token) {
+          throw new Error('Google access token was not returned');
+        }
+
+        const expiryDate = googleClient.credentials.expiry_date;
+
+        return {
+          access_token: token,
+          expires_in: expiryDate
+            ? Math.max(
+                1,
+                Math.floor((expiryDate - Date.now()) / 1000)
+              )
+            : 3600
+        };
+      },
+
+      async getProjectId() {
+        return projectId;
+      }
+    };
+
+    firebaseApp = getApps().length
+      ? getApp()
+      : initializeApp({
+          credential,
+          projectId
+        });
   }
 
   return {
-    auth: getAuth(),
-    db: getFirestore()
+    auth: getAuth(firebaseApp),
+    db: getFirestore(firebaseApp)
   };
 }
 
@@ -43,20 +123,26 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
+    return res.status(405).json({
+      error: 'Method not allowed'
+    });
   }
 
   try {
     const header = req.headers.authorization || '';
+
     const token = header.startsWith('Bearer ')
       ? header.slice(7)
       : '';
 
     if (!token) {
-      return res.status(401).json({ error: 'Login required' });
+      return res.status(401).json({
+        error: 'Login required'
+      });
     }
 
     const { auth, db } = getAdmin();
+
     const decoded = await auth.verifyIdToken(token);
     const uid = decoded.uid;
 
@@ -64,30 +150,38 @@ export default async function handler(req, res) {
     const userRef = db.collection('users').doc(uid);
 
     if (!['status', 'start', 'stop', 'claim'].includes(action)) {
-      return res.status(400).json({ error: 'Invalid action' });
+      return res.status(400).json({
+        error: 'Invalid action'
+      });
     }
 
     if (action === 'status') {
       const snap = await userRef.get();
 
       if (!snap.exists) {
-        return res.status(404).json({ error: 'Account not found' });
+        return res.status(404).json({
+          error: 'Account not found'
+        });
       }
 
       const data = snap.data();
 
       if (data.uid !== uid) {
-        return res.status(403).json({ error: 'Account mismatch' });
+        return res.status(403).json({
+          error: 'Account mismatch'
+        });
       }
 
       return res.status(200).json({
         balance: Number(data.balance || 0),
         totalMined: Number(data.totalMined || 0),
-        mining: serializeMining(data.mining || { active: false })
+        mining: serializeMining(
+          data.mining || { active: false }
+        )
       });
     }
 
-    const result = await db.runTransaction(async (tx) => {
+    const result = await db.runTransaction(async tx => {
       const snap = await tx.get(userRef);
 
       if (!snap.exists) {
@@ -105,16 +199,22 @@ export default async function handler(req, res) {
 
       if (action === 'start') {
         if (mining.active) {
-          return { message: 'Mining is already active', mining };
+          return {
+            message: 'Mining is already active',
+            mining
+          };
         }
 
         const nextClaimAt = mining.nextClaimAt ||
-          Timestamp.fromMillis(now + 24 * 60 * 60 * 1000);
+          Timestamp.fromMillis(
+            now + 24 * 60 * 60 * 1000
+          );
 
         const newMining = {
           ...mining,
           active: true,
-          startedAt: mining.startedAt || Timestamp.fromMillis(now),
+          startedAt:
+            mining.startedAt || Timestamp.fromMillis(now),
           nextClaimAt
         };
 
@@ -123,7 +223,10 @@ export default async function handler(req, res) {
           updatedAt: FieldValue.serverTimestamp()
         });
 
-        return { message: 'Mining started', mining: newMining };
+        return {
+          message: 'Mining started',
+          mining: newMining
+        };
       }
 
       if (action === 'stop') {
@@ -137,7 +240,10 @@ export default async function handler(req, res) {
           updatedAt: FieldValue.serverTimestamp()
         });
 
-        return { message: 'Mining stopped', mining: newMining };
+        return {
+          message: 'Mining stopped',
+          mining: newMining
+        };
       }
 
       if (action === 'claim') {
@@ -166,11 +272,16 @@ export default async function handler(req, res) {
         }
 
         const claimId = `${uid}_${due}`;
-        const claimRef = db.collection('miningClaims').doc(claimId);
+        const claimRef = db
+          .collection('miningClaims')
+          .doc(claimId);
+
         const claimSnap = await tx.get(claimRef);
 
         if (claimSnap.exists) {
-          throw new Error('This reward has already been claimed');
+          throw new Error(
+            'This reward has already been claimed'
+          );
         }
 
         const nextClaimAt = Timestamp.fromMillis(
@@ -225,10 +336,21 @@ export default async function handler(req, res) {
       message === 'Account not found' ||
       message === 'Invalid account balance'
     ) {
-      return res.status(400).json({ error: message });
+      return res.status(400).json({
+        error: message
+      });
+    }
+
+    if (message === 'Account mismatch') {
+      return res.status(403).json({
+        error: message
+      });
     }
 
     console.error('Mining API error:', error);
-    return res.status(500).json({ error: 'Server error' });
+
+    return res.status(500).json({
+      error: 'Server error'
+    });
   }
 }
