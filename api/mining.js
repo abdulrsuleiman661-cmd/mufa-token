@@ -1,5 +1,5 @@
 import { getVercelOidcToken } from '@vercel/oidc';
-import { ExternalAccountClient } from 'google-auth-library';
+import { ExternalAccountClient, GoogleAuth } from 'google-auth-library';
 
 import {
   getApps,
@@ -9,14 +9,11 @@ import {
 
 import { getAuth } from 'firebase-admin/auth';
 
-import {
-  getFirestore,
-  Timestamp,
-  FieldValue
-} from 'firebase-admin/firestore';
+import { Firestore, Timestamp, FieldValue } from "@google-cloud/firestore";
 
 let googleClient;
 let firebaseApp;
+let firestoreDb;
 
 function serializeMining(mining = {}) {
   const toMillis = value =>
@@ -113,9 +110,13 @@ function getAdmin() {
         });
   }
 
+  if (!firestoreDb) {
+    firestoreDb = new Firestore({ projectId, auth: new GoogleAuth({ authClient: googleClient }) });
+  }
+
   return {
     auth: getAuth(firebaseApp),
-    db: getFirestore(firebaseApp)
+    db: firestoreDb
   };
 }
 
